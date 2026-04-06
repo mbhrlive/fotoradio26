@@ -1,0 +1,113 @@
+{{ define "main" }}
+
+{{/* ── Recupera l'ultima puntata ─────────────────────── */}}
+{{ $puntate := where .Site.RegularPages "Type" "puntate" }}
+{{ $puntate  = where $puntate "Params.draft" "ne" true }}
+{{ $puntate  = sort $puntate "Date" "desc" }}
+{{ $latest  := index $puntate 0 }}
+
+{{/* ── ORA IN ONDA ─────────────────────────────────── */}}
+{{ with $latest }}
+<section class="ora-in-onda">
+  <div class="container">
+    <div class="ora-label">Ora in onda</div>
+    <div class="ora-grid">
+
+      <div class="ora-info">
+        <div class="ora-ep-num">
+          {{ with .Params.numero }}Puntata {{ . }}{{ end }}
+          {{ with .Params.stagione }} · Stagione {{ . }}{{ end }}
+        </div>
+        <h1 class="ora-title">{{ .Title }}</h1>
+        <div class="ora-date">{{ .Date.Format "2 January 2006" }}</div>
+        {{/* description = campo frontmatter, breve testo descrittivo */}}
+        {{ with .Params.description }}
+        <p class="ora-desc">{{ . }}</p>
+        {{ end }}
+        <a href="{{ .Permalink }}" class="ora-read-more">Vedi la puntata →</a>
+
+        {{ partial "player.html" . }}
+      </div>
+
+      {{/* Solo la foto di copertina, dimensioni naturali */}}
+      <div class="ora-photos">
+        {{ with .Params.thumbnail }}
+        <a href="{{ $.Permalink }}">
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy"
+               style="width:100%; height:auto; display:block;">
+        </a>
+        {{ end }}
+      </div>
+
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{/* ── INTRO ────────────────────────────────────────── */}}
+<div class="container">
+  <div class="home-intro">
+    <p>Fotoradio è un podcast che parla di fotografie. Non di tecnica fotografica, non di attrezzatura: di fotografie. Di cosa raccontano, di chi le ha scattate, del momento in cui sono state scattate.</p>
+    <p>Questo sito esiste per far vedere le foto di cui parliamo. Niente pubblicità, niente popup. Solo fotografie.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+{{/* ── ULTIME PUNTATE + BLOG ───────────────────────── */}}
+<div class="container">
+  <div class="home-bottom">
+
+    {{/* Ultime 3 puntate */}}
+    <div>
+      <div class="section-header">
+        <span class="section-label">Ultime puntate</span>
+        <a href="/puntate/" class="section-more">Archivio completo →</a>
+      </div>
+      <div class="episodes-grid">
+        {{ range first 3 $puntate }}
+        <a href="{{ .Permalink }}" class="ep-card">
+          <div class="ep-card-thumb">
+            {{ if .Params.thumbnail }}
+            <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" loading="lazy">
+            {{ else }}
+            <div class="ep-card-thumb-placeholder"></div>
+            {{ end }}
+          </div>
+          <div class="ep-card-meta">
+            <div class="ep-card-num">
+              {{ with .Params.numero }}Ep. {{ . }}{{ end }}
+              {{ with .Params.stagione }} · {{ . }}{{ end }}
+            </div>
+            <div class="ep-card-title">{{ .Title }}</div>
+            <div class="ep-card-date">{{ .Date.Format "2 Jan 2006" }}</div>
+          </div>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+
+    {{/* Blog: ultimi 4 post */}}
+    {{ $posts := where .Site.RegularPages "Type" "blog" }}
+    {{ $posts   = sort $posts "Date" "desc" }}
+    {{ if $posts }}
+    <div class="home-bottom-blog">
+      <div class="section-header">
+        <span class="section-label">Dal blog</span>
+        <a href="/blog/" class="section-more">Tutti →</a>
+      </div>
+      <div class="blog-list">
+        {{ range first 4 $posts }}
+        <a href="{{ .Permalink }}" class="blog-item">
+          <div class="blog-item-title">{{ .Title }}</div>
+          <div class="blog-item-date">{{ .Date.Format "2 Jan 2006" }}</div>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+  </div>
+</div>
+
+{{ end }}

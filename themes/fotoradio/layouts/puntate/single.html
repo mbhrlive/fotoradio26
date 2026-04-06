@@ -1,0 +1,115 @@
+{{ define "main" }}
+
+{{/* Puntate precedente e successiva */}}
+{{ $puntate := where .Site.RegularPages "Type" "puntate" }}
+{{ $puntate  = sort $puntate "Date" "asc" }}
+{{ $prev := .PrevInSection }}
+{{ $next := .NextInSection }}
+
+<article class="ep-page" data-pagefind-body>
+  <div class="container">
+
+    {{/* Breadcrumb */}}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/puntate/">Puntate</a>
+      <span class="breadcrumb-sep">›</span>
+      {{ with .Params.stagione }}
+      <a href="/puntate/#{{ . }}">{{ . }}</a>
+      <span class="breadcrumb-sep">›</span>
+      {{ end }}
+      <span>{{ .Title }}</span>
+    </nav>
+
+    {{/* Hero */}}
+    <div class="ep-hero">
+      <div>
+        <div class="ep-hero-season">
+          {{ with .Params.numero }}Puntata {{ . }}{{ end }}
+          {{ with .Params.stagione }} · Stagione {{ . }}{{ end }}
+        </div>
+        <h1>{{ .Title }}</h1>
+        <div class="ep-hero-date">{{ .Date.Format "2 January 2006" }}</div>
+        {{ with .Summary }}
+        <p class="ep-hero-desc">{{ . }}</p>
+        {{ end }}
+      </div>
+
+      {{/* Player */}}
+      <div>
+        {{ partial "player.html" . }}
+      </div>
+    </div>
+
+    {{/* Content + Sidebar */}}
+    <div class="ep-content">
+
+      {{/* Corpo: foto e testo */}}
+      <div class="ep-body">
+        {{ .Content }}
+
+        {{/* Commenti Giscus (lazy) */}}
+        <div class="comments-section">
+          <div class="comments-label">Commenti</div>
+          <div class="giscus-wrap" id="comments"></div>
+        </div>
+      </div>
+
+      {{/* Sidebar */}}
+      <aside class="ep-sidebar">
+
+        {{ if .Params.tags }}
+        <div class="sidebar-box">
+          <div class="sidebar-box-label">Tag</div>
+          <div class="tags">
+            {{ range .Params.tags }}
+            <a href="/tags/{{ . | urlize }}/" class="tag">{{ . }}</a>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        {{ if or .Params.anchor_embed .Params.youtube_id }}
+        <div class="sidebar-box">
+          <div class="sidebar-box-label">Ascolta su</div>
+          <div class="sidebar-listen-links">
+            {{ with .Params.anchor_embed }}
+            <a href="https://open.spotify.com" class="sidebar-listen-link" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+              Spotify
+            </a>
+            <a href="https://podcasts.apple.com" class="sidebar-listen-link" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+              Apple Podcast
+            </a>
+            {{ end }}
+            {{ with .Params.youtube_id }}
+            <a href="https://youtube.com/watch?v={{ . }}" class="sidebar-listen-link" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              YouTube
+            </a>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+        {{ if or $prev $next }}
+        <div class="sidebar-box">
+          <div class="sidebar-box-label">Altre puntate</div>
+          <div class="sidebar-nav">
+            {{ with $next }}
+            <a href="{{ .Permalink }}">← {{ .Title }}</a>
+            {{ end }}
+            {{ with $prev }}
+            <a href="{{ .Permalink }}">{{ .Title }} →</a>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+
+      </aside>
+    </div>
+
+  </div>
+</article>
+
+{{ end }}

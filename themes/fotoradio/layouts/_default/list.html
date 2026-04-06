@@ -1,0 +1,18 @@
+{{/* Fallback lista generica */}}
+{{ define "main" }}
+<div class="container" style="padding: 3rem 0;">
+  <h1 style="font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; margin-bottom: 2rem;">
+    {{ .Title }}
+  </h1>
+  {{ range .Pages }}
+  <div style="border-bottom: 1px solid var(--border); padding: 1rem 0;">
+    <a href="{{ .Permalink }}" style="font-family: var(--font-head); font-size: 1rem;">
+      {{ .Title }}
+    </a>
+    <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem;">
+      {{ .Date.Format "2 Jan 2006" }}
+    </div>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

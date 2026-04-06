@@ -1,0 +1,31 @@
+{{ define "main" }}
+
+<article class="blog-single" data-pagefind-body>
+  <div class="container">
+
+    <div class="blog-single-header">
+      <div class="blog-single-date">{{ .Date.Format "2 January 2006" }}</div>
+      <h1>{{ .Title }}</h1>
+      {{ if .Params.tags }}
+      <div class="tags">
+        {{ range .Params.tags }}
+        <a href="/tags/{{ . | urlize }}/" class="tag">{{ . }}</a>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    <div class="blog-body">
+      {{ .Content }}
+    </div>
+
+    {{/* Commenti */}}
+    <div class="comments-section">
+      <div class="comments-label">Commenti</div>
+      <div class="giscus-wrap" id="comments"></div>
+    </div>
+
+  </div>
+</article>
+
+{{ end }}

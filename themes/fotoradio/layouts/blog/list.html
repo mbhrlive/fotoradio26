@@ -1,0 +1,19 @@
+{{ define "main" }}
+
+{{ $posts := where .Pages "Params.draft" "ne" true }}
+
+<div class="blog-page">
+  <div class="container">
+    <h1>Blog</h1>
+    <div class="blog-archive-list" data-pagefind-ignore>
+      {{ range sort $posts "Date" "desc" }}
+      <a href="{{ .Permalink }}" class="blog-archive-item">
+        <span class="blog-archive-title">{{ .Title }}</span>
+        <span class="blog-archive-date">{{ .Date.Format "2 Jan 2006" }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+{{ end }}

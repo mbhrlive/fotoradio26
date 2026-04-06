@@ -1,0 +1,84 @@
+{{ define "main" }}
+
+{{/* Anni disponibili dalle puntate */}}
+{{ $puntate := where .Pages "Params.draft" "ne" true }}
+{{ $years   := slice }}
+{{ range $puntate }}
+  {{ with .Params.stagione }}
+    {{ $years = $years | append . }}
+  {{ end }}
+{{ end }}
+{{ $years = $years | uniq | sort }}
+
+<div class="archive-page" data-pagefind-ignore>
+  <div class="container">
+
+    <div class="archive-header">
+      <h1>Archivio puntate</h1>
+
+      {{/* Pagefind search box */}}
+      <div id="search"></div>
+    </div>
+
+    {{/* Year filter */}}
+    <div class="year-filter" id="year-filter" role="group" aria-label="Filtra per anno">
+      <button class="year-btn active" data-year="all">Tutto</button>
+      {{ range $years | sort | collections.Reverse }}
+      <button class="year-btn" data-year="{{ . }}">{{ . }}</button>
+      {{ end }}
+    </div>
+
+    {{/* Lista puntate */}}
+    <div class="archive-list" id="archive-list">
+      {{ range sort $puntate "Date" "desc" }}
+      <a href="{{ .Permalink }}" class="archive-item"
+         data-year="{{ .Params.stagione }}">
+        {{ if .Params.thumbnail }}
+        <img class="archive-thumb"
+             src="{{ .Params.thumbnail }}"
+             alt="{{ .Title }}" loading="lazy">
+        {{ else }}
+        <div class="archive-thumb-ph"></div>
+        {{ end }}
+
+        <div class="archive-info">
+          <div class="num">
+            {{ with .Params.numero }}Ep. {{ . }}{{ end }}
+          </div>
+          <div class="title">{{ .Title }}</div>
+          {{ if .Params.tags }}
+          <div class="tags">
+            {{ range first 3 .Params.tags }}
+            <span class="tag">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ end }}
+        </div>
+
+        <div class="archive-date">{{ .Date.Format "2 Jan 2006" }}</div>
+      </a>
+      {{ end }}
+    </div>
+
+  </div>
+</div>
+
+{{ end }}
+
+{{ define "scripts" }}
+{{/* Pagefind — solo su questa pagina */}}
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: '#search',
+      showSubResults: false,
+      translations: {
+        placeholder: 'Cerca per titolo, fotografo, tema…',
+        zero_results: 'Nessun risultato per [SEARCH_TERM]',
+      }
+    });
+  });
+</script>
+{{ end }}

@@ -1,0 +1,59 @@
+{{/*
+  Partial: player.html
+  Uso: {{ partial "player.html" . }}
+  Richiede nel frontmatter: anchor_embed e/o youtube_id
+*/}}
+
+{{ $hasAnchor  := .Params.anchor_embed }}
+{{ $hasYoutube := .Params.youtube_id }}
+
+{{ if or $hasAnchor $hasYoutube }}
+<div class="player-wrap">
+
+  {{ if and $hasAnchor $hasYoutube }}
+  {{/* Entrambi: mostra tab */}}
+  <div class="player-tabs">
+    <button class="player-tab" data-target="tab-spotify">Spotify / Anchor</button>
+    <button class="player-tab" data-target="tab-youtube">YouTube</button>
+  </div>
+  {{ end }}
+
+  {{ with $hasAnchor }}
+  <div class="player-embed" id="tab-spotify">
+    <iframe
+      src="{{ . }}"
+      width="100%" height="152"
+      frameborder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+  {{ end }}
+
+  {{ with $hasYoutube }}
+  <div class="player-embed" id="tab-youtube">
+    <iframe
+      src="https://www.youtube.com/embed/{{ . }}"
+      width="100%" height="152"
+      frameborder="0"
+      allowfullscreen
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
+      loading="lazy">
+    </iframe>
+  </div>
+  {{ end }}
+
+</div>
+
+<div class="listen-links">
+  {{ with $hasAnchor }}
+  <a href="https://open.spotify.com" class="listen-link" target="_blank" rel="noopener">Spotify</a>
+  <a href="https://podcasts.apple.com" class="listen-link" target="_blank" rel="noopener">Apple Podcast</a>
+  <a href="https://anchor.fm" class="listen-link" target="_blank" rel="noopener">Anchor</a>
+  {{ end }}
+  {{ with $hasYoutube }}
+  <a href="https://youtube.com/watch?v={{ . }}" class="listen-link" target="_blank" rel="noopener">YouTube</a>
+  {{ end }}
+</div>
+{{ end }}
