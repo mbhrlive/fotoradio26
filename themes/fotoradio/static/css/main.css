@@ -28,8 +28,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,7 +62,7 @@ img { display: block; max-width: 100%; }
 }
 
 .site-logo img {
-  height: 26px;
+  height: 52px;
   width: auto;
 }
 
@@ -567,21 +567,35 @@ img { display: block; max-width: 100%; }
 .ep-body h2:first-child { margin-top: 0; }
 
 .ep-body p {
-  font-size: 0.975rem; line-height: 1.75; color: #bbb;
-  margin-bottom: 1rem;
+  font-size: 1rem; line-height: 1.8; color: #bbb;
+  margin-bottom: 1.1rem;
 }
 
 .ep-body img {
   width: 100%;
   border: 1px solid var(--border);
-  margin: 1.5rem 0 0.5rem;
+  margin: 1.5rem 0 0;
 }
 
+/* Corsivo normale — inline, non toccare */
 .ep-body em {
+  font-style: italic;
+}
+
+/* Didascalia foto: em immediatamente dopo img nello stesso paragrafo */
+.ep-body p > img + em,
+.ep-body p > img + br + em {
   display: block;
   font-size: 0.8rem; color: var(--muted); font-style: italic;
-  line-height: 1.5; margin-bottom: 1.5rem;
+  line-height: 1.5; margin-top: 0.4rem; margin-bottom: 1.5rem;
   padding-left: 0.75rem; border-left: 2px solid var(--border);
+}
+
+/* Paragrafo che contiene solo una em (riga di didascalia standalone) */
+.ep-body p:has(> em:only-child) {
+  font-size: 0.8rem; color: var(--muted);
+  padding-left: 0.75rem; border-left: 2px solid var(--border);
+  margin-top: -0.5rem; margin-bottom: 1.5rem;
 }
 
 /* Sidebar */
